@@ -1,5 +1,7 @@
 # FitBasket
 
+[![CI](https://github.com/bunki-dev/fitbasket/actions/workflows/ci.yml/badge.svg)](https://github.com/bunki-dev/fitbasket/actions/workflows/ci.yml)
+
 An AI personal trainer and grocery agent. Tell it your goal, allergies, budget and the days you train, and it:
 
 1. **Plans a week of meals** that hit your calorie and protein targets.

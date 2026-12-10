@@ -21,7 +21,12 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "workouts", label: "Workouts" },
   { id: "trace", label: "Agent trace" },
 ];
-const PROVIDER_LABEL: Record<string, string> = { offline: "Demo mode", anthropic: "Claude", azure: "Azure AI" };
+const PROVIDER_LABEL: Record<string, string> = {
+  offline: "Demo mode",
+  anthropic: "Claude",
+  azure: "Azure AI",
+  "instant-demo": "Instant demo",
+};
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function App() {
@@ -36,6 +41,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState("Starting FitBasket…");
   const [model, setModel] = useState("");
+  const [mode, setMode] = useState<"pyodide" | "instant" | "">("");
   const [settings, setSettings] = useState<ModelSettings>(loadSettings);
   const [showSettings, setShowSettings] = useState(false);
   const [log, setLogState] = useState<LogEntry[]>(loadLog);
@@ -50,6 +56,7 @@ export default function App() {
       .then((s) => {
         setState(s.state);
         setTurns(s.turns);
+        setMode(s.mode ?? "pyodide");
         setLoading("");
       })
       .catch((e: Error) => {
@@ -148,6 +155,18 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      {mode === "instant" && (
+        <p className="demo-banner">
+          <strong>Instant demo.</strong> The full Python agent didn&rsquo;t load in this browser, so this is the
+          deterministic demo over the same recipes, products and workouts — same tools and guardrails, no
+          download. API keys only apply to the full agent.{" "}
+          <button type="button" className="ghost" onClick={() => window.location.reload()}>
+            Retry the full agent
+          </button>{" "}
+          · <a href="https://github.com/bunki-dev/fitbasket">How it works</a>
+        </p>
+      )}
 
       <main className="layout" data-view={view}>
         <Chat turns={turns} busy={busy} error={error} onSend={send} />
