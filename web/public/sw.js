@@ -1,6 +1,7 @@
 // FitBasket service worker: makes the app installable and usable offline.
-const CACHE = "fitbasket-v3";
-const PYODIDE_HOST = "cdn.jsdelivr.net";
+// v4: drops every v3 entry, including any bad cached copy of pyodide.mjs.
+const CACHE = "fitbasket-v4";
+const PYODIDE_HOSTS = new Set(["cdn.jsdelivr.net", "unpkg.com"]);
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
@@ -28,7 +29,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
 
   // Pyodide files are versioned and immutable: cache once, then serve offline.
-  if (url.hostname === PYODIDE_HOST && url.pathname.startsWith("/pyodide/")) {
+  // Matches the jsDelivr release path (/pyodide/…) and the npm paths (/npm/pyodide@…, unpkg).
+  if (PYODIDE_HOSTS.has(url.hostname) && (url.pathname.startsWith("/pyodide/") || url.pathname.includes("pyodide@"))) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>

@@ -21,7 +21,44 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Static copy of the demo, inside #root so the page says something useful
+      before JavaScript loads — and so it still says something if JavaScript
+      never loads. React replaces this whole block when the app mounts.
+    -->
+    <div id="root">
+      <main class="static-fallback">
+        <h1>FitBasket</h1>
+        <p>
+          <strong>Eat well, shop smart, train around life.</strong>
+        </p>
+        <p>
+          Tell me your goal, allergies, budget and the days you train. I&rsquo;ll plan the week&rsquo;s meals, fill
+          your trolley from the specials and what&rsquo;s already in the pantry, and write your workouts.
+        </p>
+        <h2>Try it in 30 seconds, no setup</h2>
+        <ul>
+          <li>&ldquo;Plan my meals and build this week&rsquo;s shop&rdquo; — a 7-day plan and a deal-aware basket</li>
+          <li>&ldquo;I&rsquo;m allergic to peanuts and my budget is $140&rdquo; — the plan rebuilds around the allergy and the budget</li>
+          <li>&ldquo;Make me a 4-day workout for abs, I play cricket on Saturday&rdquo; — training around sport days</li>
+          <li>&ldquo;How do I do a dead bug?&rdquo; — a hand-picked how-to video</li>
+        </ul>
+        <p>
+          The chat agent runs entirely in your browser with Pyodide (Python in WebAssembly). If the full Python
+          agent can&rsquo;t load, the page falls back to an instant demo over the same recipes, products and
+          workouts — same tools and guardrails, no download.
+        </p>
+        <p>
+          <a href="https://github.com/bunki-dev/fitbasket">How it works — github.com/bunki-dev/fitbasket</a>
+        </p>
+        <noscript>
+          <p>
+            This demo needs JavaScript: the chat agent runs in your browser. The code and design notes are in
+            <a href="https://github.com/bunki-dev/fitbasket">the repository</a>.
+          </p>
+        </noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
