@@ -768,7 +768,7 @@ function route(text: string): PlannedCall[] {
 function compose(results: { name: string; data: Record<string, unknown> | null; error?: string }[]): string {
   const parts: string[] = [];
   for (const r of results) {
-    if (!r.ok || !r.data) {
+    if (r.error || !r.data) {
       parts.push(`I hit a problem: ${r.error ?? "unknown error"}`);
       continue;
     }
